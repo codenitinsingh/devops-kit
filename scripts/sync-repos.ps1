@@ -55,11 +55,12 @@ if ($CheckContributions) {
     $today = Get-Date -Format "yyyy-MM-dd"
     $login = (& gh api user --jq ".login" 2>$null).Trim()
     if ($login) {
-        $q = "query { user(login: `"$login`") { contributionsCollection { contributionCalendar { weeks { contributionDays { date contributionCount } } } } } }"
-        $jsonRaw = & gh api graphql -f "query=$q" 2>$null
+        $q = 'query($login: String!) { user(login: $login) { contributionsCollection { contributionCalendar { weeks { contributionDays { date contributionCount } } } } } }'
+        $jsonRaw = & gh api graphql -f "query=$q" -F "login=$login" 2>$null
         if ($jsonRaw) {
             $cal = ($jsonRaw | ConvertFrom-Json).data.user.contributionsCollection.contributionCalendar
-            $todayDay = $cal.weeks.contributionDays | Where-Object { $_.date -eq $today } | Select-Object -First 1
+            $allDays = $cal.weeks | ForEach-Object { $_.contributionDays }
+            $todayDay = $allDays | Where-Object { $_.date -eq $today } | Select-Object -First 1
             if ($todayDay) {
                 $msg = "GitHub contributions today ($today) for ${login}: $($todayDay.contributionCount)"
                 Add-Content -Path $logFile -Value $msg -Encoding UTF8
