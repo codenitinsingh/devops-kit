@@ -1,0 +1,7 @@
+{
+  "project": "project-name",
+  "url": "",
+  "updatedAt": "",
+  "autoRedirect": true,
+  "description": "Live application served directly from local PC via Cloudflare Tunnel."
+}
