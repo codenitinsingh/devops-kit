@@ -48,6 +48,10 @@ try {
             Write-Host "Starting custom server: $StartServerCmd" -ForegroundColor Cyan
             $env:PORT = "$Port"
             $serverProc = Start-Process -FilePath "powershell.exe" -ArgumentList "-NoProfile","-Command",$StartServerCmd -WorkingDirectory $resolvedProject -PassThru -NoNewWindow
+        } elseif (Test-Path (Join-Path $resolvedProject "src\server.py")) {
+            Write-Host "Starting Python src\server.py on port $Port..." -ForegroundColor Cyan
+            $env:PORT = "$Port"
+            $serverProc = Start-Process -FilePath "python" -ArgumentList "src\server.py" -WorkingDirectory $resolvedProject -PassThru -NoNewWindow
         } elseif (Test-Path (Join-Path $resolvedProject "server.py")) {
             Write-Host "Starting Python server.py on port $Port..." -ForegroundColor Cyan
             $env:PORT = "$Port"
