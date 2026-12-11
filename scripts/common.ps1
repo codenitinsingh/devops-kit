@@ -2,6 +2,11 @@
 
 function Ensure-DevOpsToolsOnPath {
     $candidates = @(
+        "$env:USERPROFILE\.local\bin",
+        "$env:USERPROFILE\.local\go\bin",
+        "$env:USERPROFILE\go\bin",
+        "$env:USERPROFILE\.local\node",
+        "$env:LOCALAPPDATA\Microsoft\WinGet\Packages\pnpm.pnpm_Microsoft.Winget.Source_8wekyb3d8bbwe",
         "$env:LOCALAPPDATA\Microsoft\WinGet\Packages\Git.MinGit_Microsoft.Winget.Source_8wekyb3d8bbwe\cmd",
         "$env:LOCALAPPDATA\Microsoft\WinGet\Packages\GitHub.cli_Microsoft.Winget.Source_8wekyb3d8bbwe\bin",
         "$env:LOCALAPPDATA\Microsoft\WinGet\Packages\Cloudflare.cloudflared_Microsoft.Winget.Source_8wekyb3d8bbwe"

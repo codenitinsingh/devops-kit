@@ -18,11 +18,25 @@ dist/
 build/
 .next/
 .nuxt/
+.astro/
+.svelte-kit/
+target/
 .turbo/
 .cache/
 *.tsbuildinfo
+playwright-report/
+test-results/
 tmp/
 temp/
+
+# Compiled Binaries & Local Databases
+*.exe
+*.dll
+*.so
+*.dylib
+*.sqlite
+*.sqlite3
+*.db
 
 # Secrets & Environment
 .env
